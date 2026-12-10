@@ -1,0 +1,7 @@
+# allow-list: only the published game files
+*
+!.gitignore
+!.nojekyll
+!index.html
+!icon.svg
+!README.md
