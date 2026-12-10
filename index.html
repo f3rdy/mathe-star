@@ -486,6 +486,79 @@ table.paper-col tr.carry-row td { height: 1em; vertical-align: bottom; }
 .req-text { text-align: left; white-space: pre-wrap; background: #00000040; border-radius: 12px; padding: 10px; font-size: .82rem; user-select: text; -webkit-user-select: text; }
 a.btn { text-decoration: none; display: inline-block; color: inherit; }
 
+/* ---------- NOVA✦5 Live ---------- */
+.t-ticket { margin-top: 4px; font-weight: 900; font-size: .85rem; color: var(--yel); }
+.t-ticket.none { opacity: .55; }
+.ticket-chip { padding: 7px 12px; border-radius: 999px; background: #ffe0661f; border: 1px solid #ffe06688; font-weight: 900; color: var(--yel); white-space: nowrap; }
+.ticket-earn { margin-top: 6px; font-weight: 1000; color: var(--yel); font-size: 1.1rem; text-shadow: 0 0 12px #ffe06699; }
+.need-ticket { margin: 10px auto; max-width: 520px; padding: 12px 14px; border-radius: 16px; background: #ff6b8b22; border: 1px solid #ff6b8b88; font-weight: 700; line-height: 1.45; }
+.songs { display: grid; gap: 10px; margin: 12px 0; }
+.song { position: relative; text-align: left; padding: 12px 14px; border-radius: 18px; background: var(--glass); border: 1.5px solid var(--line); }
+.song.on { border-color: var(--c); box-shadow: 0 0 18px color-mix(in srgb, var(--c) 45%, transparent); }
+.song.locked { opacity: .55; }
+.song-name { font-weight: 1000; letter-spacing: .06em; font-style: italic; }
+.song-set { font-weight: 700; opacity: .85; font-size: .9rem; }
+.song-best { display: flex; gap: 14px; margin-top: 6px; font-weight: 800; font-size: .85rem; }
+.song-lock { margin-top: 4px; font-size: .82rem; font-weight: 700; color: var(--yel); }
+.rk { display: inline-flex; align-items: center; justify-content: center; min-width: 1.6em; height: 1.6em; border-radius: 6px; background: #ffffff1c; font-weight: 1000; }
+.rk.rS { background: linear-gradient(135deg, #ffe066, #ff5fc8); color: #3a1d00; } .rk.rA { background: #6fffc8; color: #0b3; color: #06321f; } .rk.rB { background: #5ff0ff; color: #05303a; }
+.levels { display: flex; gap: 8px; justify-content: center; }
+.lvl { padding: 8px 18px; border-radius: 999px; background: var(--glass); border: 1.5px solid var(--line); font-weight: 900; }
+.lvl.on { background: linear-gradient(135deg, var(--pink), var(--lav)); border-color: transparent; }
+.lvl.locked { opacity: .5; }
+.live-go { margin-top: 12px; }
+.btn[disabled] { opacity: .45; pointer-events: none; }
+.duel-btn { border-color: #ff6b8b99; }
+.hint.small { font-size: .82rem; margin-top: 10px; }
+.duel-info { text-align: center; font-weight: 700; opacity: .9; }
+.duel-names { display: flex; align-items: center; gap: 10px; margin: 14px 0; }
+.duel-names .nick { flex: 1; text-align: center; }
+.vs { font-weight: 1000; font-style: italic; color: var(--pink); text-shadow: 0 0 12px #ff5fc8; }
+.vs.big { font-size: 2rem; align-self: center; }
+.handover { text-align: center; justify-content: center; gap: 10px; }
+.duel-score { font-weight: 800; }
+/* the stage */
+.screen.live { height: 100dvh; padding-bottom: 6px; overflow: hidden; }
+.live-bar .live-title { flex: 1; text-align: center; font-weight: 1000; font-style: italic; letter-spacing: .05em; font-size: .95rem; }
+.live-bar .live-title span { display: block; font-style: normal; font-weight: 700; font-size: .75rem; opacity: .8; letter-spacing: 0; }
+.live-score { text-align: right; min-width: 74px; }
+.live-score b { display: block; font-size: 1.3rem; color: var(--yel); font-variant-numeric: tabular-nums; }
+.live-score span { font-size: .75rem; font-weight: 900; color: var(--pink); }
+.live-q { position: relative; text-align: center; margin: 4px 0 8px; }
+.lq { display: inline-block; min-width: 60%; padding: 10px 18px; border-radius: 18px; background: #ffffffef; color: #2b1840; font-weight: 1000; font-size: clamp(1.8rem, 8vw, 2.6rem); box-shadow: 0 0 0 3px var(--c), 0 8px 24px #0007; font-variant-numeric: tabular-nums; }
+.judge { position: absolute; left: 0; right: 0; bottom: -26px; font-weight: 1000; font-style: italic; letter-spacing: .08em; opacity: 0; }
+.judge.pop { animation: judgepop .6s ease forwards; }
+.judge.perfect { color: var(--yel); text-shadow: 0 0 14px var(--yel); } .judge.great { color: var(--cyan); text-shadow: 0 0 12px var(--cyan); } .judge.miss { color: var(--red); }
+@keyframes judgepop { 0% { opacity: 0; transform: scale(.6); } 25% { opacity: 1; transform: scale(1.15); } 100% { opacity: 0; transform: translateY(-14px) scale(1); } }
+.track { position: relative; flex: 1; min-height: 250px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 18px; touch-action: none; }
+.lane { position: relative; border-radius: 18px; background: linear-gradient(180deg, #ffffff06, #ffffff14); border: 1px solid #ffffff22; overflow: hidden; cursor: pointer; }
+.lane:active { background: linear-gradient(180deg, #ffffff10, color-mix(in srgb, var(--c) 35%, transparent)); }
+.bub { position: absolute; left: 50%; top: 0; transform: translate(-50%, 0); min-width: 74px; height: 56px; padding: 0 10px; border-radius: 999px; display: flex; align-items: center; justify-content: center;
+  background: radial-gradient(circle at 35% 30%, #fff, #ffd6f2 45%, #ff8fd6); color: #3a0d33; font-weight: 1000; font-size: 1.45rem; box-shadow: 0 0 16px #ff5fc8aa; font-variant-numeric: tabular-nums; transition: opacity .25s; }
+.bub:empty { display: none; }
+.bub.right { background: radial-gradient(circle at 35% 30%, #fff, #c9ffe9 45%, #6fffc8); box-shadow: 0 0 24px #6fffc8; }
+.bub.wrong { background: radial-gradient(circle at 35% 30%, #fff, #ffd0d8 45%, #ff6b8b); }
+.bub.gone { opacity: .15; }
+.hitline { position: absolute; left: 0; right: 0; bottom: 36px; height: 6px; border-radius: 3px; background: linear-gradient(90deg, var(--pink), var(--yel), var(--cyan)); box-shadow: 0 0 18px #ff5fc8; pointer-events: none; }
+.fever-banner { position: absolute; left: 0; right: 0; top: 40%; text-align: center; font-size: 3rem; font-weight: 1000; font-style: italic; color: var(--yel); text-shadow: 0 0 24px #ff5fc8; opacity: 0; pointer-events: none; }
+.screen.live.fever { background: radial-gradient(circle at 50% 30%, #ff5fc833, transparent 60%); }
+.screen.live.fever .fever-banner { animation: feverpulse .5s ease-in-out infinite alternate; }
+.screen.live.fever .lane { border-color: #ffe06688; }
+@keyframes feverpulse { from { opacity: .25; transform: scale(.95); } to { opacity: .6; transform: scale(1.05); } }
+.live-band { display: flex; justify-content: center; height: 92px; margin-top: 6px; }
+.live-band .dancer { width: 52px; height: 92px; margin: 0 -2px; }
+.screen.live:not(.fever) .live-band .dancer * { animation-duration: 1.6s !important; }
+.grade { font-size: 5rem; font-weight: 1000; font-style: italic; line-height: 1; margin: 4px 0; }
+.grade.gS { background: linear-gradient(135deg, #ffe066, #ff5fc8, #5ff0ff); -webkit-background-clip: text; background-clip: text; color: transparent; filter: drop-shadow(0 0 16px #ff5fc8); }
+.grade.gA { color: var(--mint); text-shadow: 0 0 18px #6fffc8; } .grade.gB { color: var(--cyan); } .grade.gC { color: #ffffffaa; }
+.exam-pct small { font-size: 1rem; }
+.live-tip { max-width: 520px; margin: 12px auto; }
+.duel-cols { display: flex; justify-content: center; gap: 14px; margin: 8px 0 14px; }
+.duel-col { flex: 1; max-width: 180px; padding: 12px; border-radius: 18px; background: var(--glass); border: 1.5px solid var(--line); }
+.duel-col.win { border-color: var(--yel); box-shadow: 0 0 22px #ffe06666; }
+.duel-name { font-weight: 1000; font-size: 1.1rem; }
+.duel-pts { font-size: 1.6rem; font-weight: 1000; color: var(--yel); }
+
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; }
 }
@@ -2207,6 +2280,66 @@ a.btn { text-decoration: none; display: inline-block; color: inherit; }
   const cleanNick = (s) => { const n = String(s || '').replace(/[^\p{L}\p{N} ._-]/gu, '').replace(/\s+/g, ' ').trim().slice(0, 20); return n.length >= 2 ? n : ''; };
   const requestCode = () => { const A = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789', r = new Uint8Array(6); globalThis.crypto.getRandomValues(r); return Array.from(r, (x) => A[x % A.length]).join(''); };
 
+  // ---------- NOVA✦5 Live: mental-math items for the rhythm game (seeded, so a duel gets identical items) ----------
+  const mulberry = (seed) => () => {
+    seed |= 0; seed = (seed + 0x6d2b79f5) | 0;
+    let t = Math.imul(seed ^ (seed >>> 15), 1 | seed);
+    t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+  };
+  const LIVE_SONGS = [
+    { id: 'times', name: 'TIMES TABLE BEAT', bpm: [92, 112], chords: [[57, 60, 64], [53, 57, 60], [48, 52, 55], [55, 59, 62]] },
+    { id: 'hundred', name: 'HUNDRED HEARTBEAT', bpm: [88, 108], chords: [[48, 52, 55], [55, 59, 62], [57, 60, 64], [53, 57, 60]] },
+    { id: 'tenths', name: 'TENTHS GROOVE', bpm: [90, 110], chords: [[50, 53, 57], [46, 50, 53], [53, 57, 60], [48, 52, 55]] },
+  ];
+  /** One question: { key, q, ans, opts[3], lane (index of ans), trick }. Missed keys come back more often. */
+  function liveItem(songId, level, r, missKeys = []) {
+    const R = (a, b) => a + Math.floor(r() * (b - a + 1)), P = (arr) => arr[Math.floor(r() * arr.length)];
+    let key = missKeys.length && r() < 0.35 ? P(missKeys) : null;
+    if (key && key[0] !== songId[0]) key = null;
+    let q, ans, near, far, trick;
+    if (songId === 'times') {
+      let a, b;
+      if (key) [a, b] = key.slice(1).split('x').map(Number);
+      else if (level === 0) { a = P([2, 3, 4, 5, 6, 10]); b = R(2, 10); }
+      else { a = P([3, 4, 6, 7, 8, 9]); b = P([3, 4, 6, 7, 8, 9, 12]); }
+      key = `t${a}x${b}`; ans = a * b; q = `${a} · ${b}`;
+      near = [(a + 1) * b, (a - 1) * b, a * (b + 1), a * (b - 1)]; far = [a + b, ans + 10, ans - 10, ans + 2];
+      trick = timesHow(a, b);
+    } else if (songId === 'hundred') {
+      let n;
+      if (key) n = Number(key.slice(1));
+      else if (level === 0) n = 5 * R(2, 18);
+      else { do { n = R(11, 89); } while (n % 10 === 0); }
+      key = `h${n}`; ans = 100 - n; q = `${n} + ? = 100`;
+      near = [110 - n, ans + 10, ans - 10]; far = [ans + 1, ans - 1, ans + 5];
+      if (n % 10 === 0) {
+        trick = T(`${n / 10} Zehner + ${ans / 10} Zehner = 10 Zehner = 100 → **${ans}**`, `${n / 10} tiotal + ${ans / 10} tiotal = 10 tiotal = 100 → **${ans}**`, `${n / 10} tens + ${ans / 10} tens = 10 tens = 100 → **${ans}**`, `${n / 10} tientallen + ${ans / 10} tientallen = 10 tientallen = 100 → **${ans}**`);
+      } else {
+        const next = Math.ceil(n / 10) * 10, a1 = next - n, a2 = 100 - next;
+        trick = T(`Erst bis zum nächsten Zehner: ${n} + ${a1} = ${next}, dann ${next} + ${a2} = 100 → **${ans}**`, `Först till närmaste tiotal: ${n} + ${a1} = ${next}, sedan ${next} + ${a2} = 100 → **${ans}**`, `First up to the next ten: ${n} + ${a1} = ${next}, then ${next} + ${a2} = 100 → **${ans}**`, `Eerst naar het volgende tiental: ${n} + ${a1} = ${next}, dan ${next} + ${a2} = 100 → **${ans}**`);
+      }
+    } else {
+      let a, b;
+      if (key) [a, b] = key.slice(1).split('+').map(Number);
+      else if (level === 0) { a = R(1, 7); b = R(1, 9 - a); }
+      else { a = R(2, 9); b = R(Math.max(1, 11 - a), 9); }
+      key = `d${a}+${b}`; ans = r6((a + b) / 10); q = `${fmt(a / 10)} + ${fmt(b / 10)}`;
+      near = a + b >= 10 ? [r6((a + b) / 100), r6(ans + 1), r6(ans - 0.1)] : [r6(ans + 0.1), r6(ans - 0.1), r6((a + b) / 100)];
+      far = [r6(ans + 0.2), r6(ans + 1), r6(ans + 0.01)];
+      const whole = a + b >= 10;
+      trick = T(`${a} Zehntel + ${b} Zehntel = ${a + b} Zehntel = **${fmt(ans)}**${whole ? ' (10 Zehntel = 1 Ganzes)' : ''}`, `${a} tiondelar + ${b} tiondelar = ${a + b} tiondelar = **${fmt(ans)}**${whole ? ' (10 tiondelar = 1 hel)' : ''}`, `${a} tenths + ${b} tenths = ${a + b} tenths = **${fmt(ans)}**${whole ? ' (10 tenths = 1 whole)' : ''}`, `${a} tienden + ${b} tienden = ${a + b} tienden = **${fmt(ans)}**${whole ? ' (10 tienden = 1 geheel)' : ''}`);
+    }
+    const ok = (x, have) => x > 0 && !have.some((h) => eq(h, x));
+    const opts = [ans];
+    const nearS = near.slice().sort(() => r() - 0.5), farS = far.slice().sort(() => r() - 0.5);
+    for (const x of nearS) if (opts.length < 2 && ok(x, opts)) opts.push(x);
+    for (const x of [...farS, ...nearS]) if (opts.length < 3 && ok(x, opts)) opts.push(x);
+    for (let k = 2; opts.length < 3; k++) if (ok(r6(ans + k), opts)) opts.push(r6(ans + k));
+    for (let i = opts.length - 1; i > 0; i--) { const j = Math.floor(r() * (i + 1)); [opts[i], opts[j]] = [opts[j], opts[i]]; }
+    return { key, q, ans, opts, lane: opts.findIndex((x) => eq(x, ans)), trick };
+  }
+
   /** Ids the player must fill: blanks (not the free carry boxes) and the digits of a column result. */
   function blankIds(tpl) {
     const ids = [];
@@ -2222,7 +2355,7 @@ a.btn { text-decoration: none; display: inline-block; color: inherit; }
 
   const Engine = {
     setRng, gcd, lcm, eq, fmt, parseNum, checkStep, makeRound, makeExam, GEN, TOPICS, teach, blankIds, SHEET_EXAM,
-    verifyActivation, parseActivation, cleanNick, requestCode,
+    verifyActivation, parseActivation, cleanNick, requestCode, mulberry, LIVE_SONGS, liveItem,
     vis: { pie, bar, grid100, numberLine },
   };
   if (typeof module !== 'undefined' && module.exports) module.exports = Engine;
@@ -2242,7 +2375,7 @@ a.btn { text-decoration: none; display: inline-block; color: inherit; }
   // ---------- persistence ----------
   const defaults = () => ({
     lang: (({ sv: 'sv', en: 'en', nl: 'nl', de: 'de' })[String(navigator.language || '').slice(0, 2).toLowerCase()]) || 'de',
-    muted: false, hearts: 0, cards: [], stats: {}, exams: [], vouchers: [],
+    muted: false, hearts: 0, cards: [], stats: {}, exams: [], vouchers: [], tickets: 0, liveFreeUsed: false, live: {}, mmMiss: {}, duelNames: ['', ''],
   });
   let state;
   try { state = Object.assign(defaults(), JSON.parse(localStorage.getItem(STORE) || '{}')); } catch (e) { state = defaults(); }
@@ -2251,6 +2384,7 @@ a.btn { text-decoration: none; display: inline-block; color: inherit; }
   // ---------- texts ----------
   const S = {
     de: {
+      live: "NOVA✦5 Live", liveSub: "Kopfrechnen im Takt", ticketsWord: "Tickets", freeFirst: "Erster Auftritt gratis!", ticketNeed: "Du brauchst ein 🎫 Ticket. Tickets gibt es für Runden in Brüche, Dezimalzahlen, Prozent, Wahrscheinlichkeit, Mix oder Zettel-Training (ab 2 Sternen) und fürs Bestehen der Prüfung.", playBtn: "▶ Auftritt", duelBtn: "⚔️ Duell", costTicket: "1 🎫", levelNames: ["Easy", "Normal"], songLocked: "🔒 Schalte frei mit mindestens B in „{s}“", normalLocked: "🔒 Normal: erst A auf Easy", setNames: {"times": "Einmaleins", "hundred": "Ergänzen bis 100", "tenths": "Zehntel addieren"}, ready: "Bereit?", go: "LOS!", fever: "FEVER!", comboWord: "Combo", scoreWord: "Punkte", newBest: "Neuer Bestwert! 🏆", bestWord: "Bestwert", accWord: "richtig", perfectWord: "Perfect", maxComboWord: "beste Combo", tipTitle: "💡 Trick für das nächste Mal", tapHint: "Tippe die richtige Antwort – genau auf der Linie gibt es PERFECT!", quitLive: "Auftritt abbrechen? Das Ticket ist dann weg.", againLive: "Nochmal (1 🎫)", toSongs: "Song-Auswahl", duelTitle: "⚔️ Duell", playerPh: ["Spieler 1", "Spieler 2"], duelStart: "Duell starten (1 🎫)", duelInfo: "Beide spielen nacheinander denselben Song mit denselben Aufgaben. Wer mehr Punkte hat, gewinnt!", yourTurn: "{n} ist dran!", handTo: "Gib das Gerät an {n}.", startBtn: "Start ✦", wins: "{n} gewinnt! 🏆", draw: "Unentschieden! 🤝", rematch: "Revanche (1 🎫)", ticketEarned: "+{n} 🎫 Ticket",
       title: 'MATHE✦STAR', sub: 'Trainiere mit NOVA✦5 und werde zum Mathe-Idol!',
       topics: { frac: 'Brüche', dec: 'Dezimalzahlen', pct: 'Prozent', mental: 'Kopfrechnen', prob: 'Wahrscheinlichkeit', mix: 'Mix-Konzert', sheet: 'Zettel-Training' },
       account: "Anmelden", accountTitle: "Dein Fan-Konto", pendingShort: "Anfrage läuft …", regSteps: ["Gib dir einen **Spitznamen** – nicht deinen vollen Namen.", "Tippe auf **„Freischaltung anfragen“** – dann geht eine Nachricht an das MATHE✦STAR-Team.", "Du bekommst einen **Freischalt-Link**. Tippe darauf – fertig! Kein Passwort, keine E-Mail-Adresse nötig."], nickLabel: "Spitzname", nickPh: "z. B. Sternchen12", requestBtn: "Freischaltung anfragen ✉️", nickBad: "Bitte gib einen Spitznamen mit 2–20 Zeichen ein.", pendingTitle: "Anfrage gestellt ✓", pendingText: "Sobald du freigeschaltet bist, bekommst du einen Link. Tippe darauf – fertig. Ist keine E-Mail aufgegangen? Dann schick diesen Text an deine Eltern oder ans Team:", mailAgain: "✉️ E-Mail nochmal öffnen", copyText: "📋 Text kopieren", copied: "Kopiert ✓", newRequest: "Neu anfragen", registered: "Freigeschaltet ✓", since: "seit", regPerks: "Bald schaltet dein Konto Extras frei – zum Beispiel den Chat mit der Band.", signOut: "Auf diesem Gerät abmelden", signOutConfirm: "Wirklich abmelden? Mit deinem Freischalt-Link kannst du dich jederzeit wieder freischalten.", welcomeTitle: "Willkommen, {n}!", welcomeText: "Dein Konto ist freigeschaltet. NOVA✦5 freut sich auf dich! 💖", actFail: "Dieser Freischalt-Link stimmt nicht. Frag bitte nach einem neuen.", mailHello: "Hallo! Ich möchte MATHE✦STAR freischalten lassen.", mailNick: "Spitzname", mailCode: "Code", mailLang: "Sprache", mailCmd: "Freigabe-Befehl",
@@ -2281,6 +2415,7 @@ a.btn { text-decoration: none; display: inline-block; color: inherit; }
       oops: ['Hoppla! 😅', 'Fast!', 'Noch nicht ganz…'],
     },
     sv: {
+      live: "NOVA✦5 Live", liveSub: "Huvudräkning i takt", ticketsWord: "Biljetter", freeFirst: "Första framträdandet är gratis!", ticketNeed: "Du behöver en 🎫 biljett. Biljetter får du för rundor i Bråk, Decimaltal, Procent, Sannolikhet, Mix eller Arbetsbladsträning (från 2 stjärnor) och när du klarar provet.", playBtn: "▶ Framträdande", duelBtn: "⚔️ Duell", costTicket: "1 🎫", levelNames: ["Easy", "Normal"], songLocked: "🔒 Lås upp med minst B i ”{s}”", normalLocked: "🔒 Normal: först A på Easy", setNames: {"times": "Multiplikationstabellen", "hundred": "Fyll ut till 100", "tenths": "Addera tiondelar"}, ready: "Redo?", go: "KÖR!", fever: "FEVER!", comboWord: "Combo", scoreWord: "Poäng", newBest: "Nytt rekord! 🏆", bestWord: "Rekord", accWord: "rätt", perfectWord: "Perfect", maxComboWord: "bästa combo", tipTitle: "💡 Knep till nästa gång", tapHint: "Tryck på rätt svar – precis på linjen blir det PERFECT!", quitLive: "Avbryta framträdandet? Då är biljetten borta.", againLive: "Igen (1 🎫)", toSongs: "Låtval", duelTitle: "⚔️ Duell", playerPh: ["Spelare 1", "Spelare 2"], duelStart: "Starta duellen (1 🎫)", duelInfo: "Båda spelar samma låt med samma uppgifter efter varandra. Flest poäng vinner!", yourTurn: "{n}s tur!", handTo: "Ge enheten till {n}.", startBtn: "Start ✦", wins: "{n} vinner! 🏆", draw: "Oavgjort! 🤝", rematch: "Revansch (1 🎫)", ticketEarned: "+{n} 🎫 biljett",
       title: 'MATTE✦STAR', sub: 'Träna med NOVA✦5 och bli en matteidol!',
       topics: { frac: 'Bråk', dec: 'Decimaltal', pct: 'Procent', mental: 'Huvudräkning', prob: 'Sannolikhet', mix: 'Mixkonsert', sheet: 'Arbetsbladsträning' },
       account: "Logga in", accountTitle: "Ditt fankonto", pendingShort: "Förfrågan pågår …", regSteps: ["Välj ett **smeknamn** – inte ditt fullständiga namn.", "Tryck på **”Be om upplåsning”** – då skickas ett meddelande till MATTE✦STAR-teamet.", "Du får en **upplåsningslänk**. Tryck på den – klart! Inget lösenord och ingen e-postadress behövs."], nickLabel: "Smeknamn", nickPh: "t.ex. Stjärna12", requestBtn: "Be om upplåsning ✉️", nickBad: "Skriv ett smeknamn med 2–20 tecken.", pendingTitle: "Förfrågan skickad ✓", pendingText: "När du är upplåst får du en länk. Tryck på den – klart. Öppnades inget e-postmeddelande? Skicka då den här texten till dina föräldrar eller till teamet:", mailAgain: "✉️ Öppna e-posten igen", copyText: "📋 Kopiera text", copied: "Kopierat ✓", newRequest: "Fråga igen", registered: "Upplåst ✓", since: "sedan", regPerks: "Snart låser ditt konto upp extra saker – till exempel chatten med bandet.", signOut: "Logga ut på den här enheten", signOutConfirm: "Vill du logga ut? Med din upplåsningslänk kan du låsa upp igen när du vill.", welcomeTitle: "Välkommen, {n}!", welcomeText: "Ditt konto är upplåst. NOVA✦5 ser fram emot dig! 💖", actFail: "Den här upplåsningslänken stämmer inte. Be om en ny.", mailHello: "Hej! Jag vill låsa upp MATTE✦STAR.", mailNick: "Smeknamn", mailCode: "Kod", mailLang: "Språk", mailCmd: "Godkännandekommando",
@@ -2311,6 +2446,7 @@ a.btn { text-decoration: none; display: inline-block; color: inherit; }
       oops: ['Hoppsan! 😅', 'Nästan!', 'Inte riktigt än…'],
     },
     en: {
+      live: "NOVA✦5 Live", liveSub: "Mental math to the beat", ticketsWord: "Tickets", freeFirst: "First show is free!", ticketNeed: "You need a 🎫 ticket. You earn tickets with rounds in Fractions, Decimals, Percent, Probability, Mix or Worksheet training (2 stars or more) and by passing the test.", playBtn: "▶ Show", duelBtn: "⚔️ Duel", costTicket: "1 🎫", levelNames: ["Easy", "Normal"], songLocked: "🔒 Unlock with at least B in “{s}”", normalLocked: "🔒 Normal: first get A on Easy", setNames: {"times": "Times tables", "hundred": "Make 100", "tenths": "Adding tenths"}, ready: "Ready?", go: "GO!", fever: "FEVER!", comboWord: "Combo", scoreWord: "Points", newBest: "New best! 🏆", bestWord: "Best", accWord: "correct", perfectWord: "Perfect", maxComboWord: "best combo", tipTitle: "💡 Trick for next time", tapHint: "Tap the right answer – right on the line scores PERFECT!", quitLive: "Quit the show? The ticket will be gone.", againLive: "Again (1 🎫)", toSongs: "Song list", duelTitle: "⚔️ Duel", playerPh: ["Player 1", "Player 2"], duelStart: "Start duel (1 🎫)", duelInfo: "Both play the same song with the same questions, one after the other. Most points wins!", yourTurn: "{n}, your turn!", handTo: "Hand the device to {n}.", startBtn: "Start ✦", wins: "{n} wins! 🏆", draw: "It’s a draw! 🤝", rematch: "Rematch (1 🎫)", ticketEarned: "+{n} 🎫 ticket",
       account: "Sign up", accountTitle: "Your fan account", pendingShort: "Request pending …", regSteps: ["Pick a **nickname** – not your full name.", "Tap **“Request access”** – a message goes to the MATH✦STAR team.", "You get a **personal unlock link**. Tap it – done! No password, no e-mail address needed."], nickLabel: "Nickname", nickPh: "e.g. Star12", requestBtn: "Request access ✉️", nickBad: "Please enter a nickname with 2–20 characters.", pendingTitle: "Request sent ✓", pendingText: "As soon as you are unlocked you get a link. Tap it – done. No e-mail opened? Then send this text to your parents or to the team:", mailAgain: "✉️ Open the e-mail again", copyText: "📋 Copy text", copied: "Copied ✓", newRequest: "Request again", registered: "Unlocked ✓", since: "since", regPerks: "Soon your account will unlock extras – like chatting with the band.", signOut: "Sign out on this device", signOutConfirm: "Really sign out? You can unlock again any time with your link.", welcomeTitle: "Welcome, {n}!", welcomeText: "Your account is unlocked. NOVA✦5 can’t wait! 💖", actFail: "This unlock link is not valid. Please ask for a new one.", mailHello: "Hi! I would like to unlock MATH✦STAR.", mailNick: "Nickname", mailCode: "Code", mailLang: "Language", mailCmd: "Approval command",
       title: 'MATH✦STAR', sub: 'Train with NOVA✦5 and become a math idol!',
       topics: { frac: 'Fractions', dec: 'Decimals', pct: 'Percent', mental: 'Mental math', prob: 'Probability', mix: 'Mix concert', sheet: 'Worksheet training' },
@@ -2341,6 +2477,7 @@ a.btn { text-decoration: none; display: inline-block; color: inherit; }
       oops: ['Oops! 😅', 'Almost!', 'Not quite yet…'],
     },
     nl: {
+      live: "NOVA✦5 Live", liveSub: "Hoofdrekenen op de beat", ticketsWord: "Tickets", freeFirst: "Eerste optreden gratis!", ticketNeed: "Je hebt een 🎫 ticket nodig. Tickets verdien je met rondes in Breuken, Kommagetallen, Procenten, Kansrekening, Mix of Werkbladtraining (vanaf 2 sterren) en als je de toets haalt.", playBtn: "▶ Optreden", duelBtn: "⚔️ Duel", costTicket: "1 🎫", levelNames: ["Easy", "Normal"], songLocked: "🔒 Vrijspelen met minstens B in „{s}”", normalLocked: "🔒 Normal: eerst A op Easy", setNames: {"times": "Tafels", "hundred": "Aanvullen tot 100", "tenths": "Tienden optellen"}, ready: "Klaar?", go: "GO!", fever: "FEVER!", comboWord: "Combo", scoreWord: "Punten", newBest: "Nieuw record! 🏆", bestWord: "Record", accWord: "goed", perfectWord: "Perfect", maxComboWord: "beste combo", tipTitle: "💡 Truc voor de volgende keer", tapHint: "Tik op het goede antwoord – precies op de lijn is PERFECT!", quitLive: "Optreden stoppen? Dan is het ticket weg.", againLive: "Nog eens (1 🎫)", toSongs: "Songlijst", duelTitle: "⚔️ Duel", playerPh: ["Speler 1", "Speler 2"], duelStart: "Duel starten (1 🎫)", duelInfo: "Jullie spelen na elkaar hetzelfde nummer met dezelfde sommen. Wie de meeste punten heeft, wint!", yourTurn: "{n} is aan de beurt!", handTo: "Geef het apparaat aan {n}.", startBtn: "Start ✦", wins: "{n} wint! 🏆", draw: "Gelijkspel! 🤝", rematch: "Revanche (1 🎫)", ticketEarned: "+{n} 🎫 ticket",
       account: "Aanmelden", accountTitle: "Jouw fanaccount", pendingShort: "Aanvraag loopt …", regSteps: ["Kies een **bijnaam** – niet je volledige naam.", "Tik op **„Toegang aanvragen”** – dan gaat er een bericht naar het REKEN✦STER-team.", "Je krijgt een **persoonlijke link**. Tik erop – klaar! Geen wachtwoord en geen e-mailadres nodig."], nickLabel: "Bijnaam", nickPh: "bijv. Ster12", requestBtn: "Toegang aanvragen ✉️", nickBad: "Vul een bijnaam in van 2–20 tekens.", pendingTitle: "Aanvraag verstuurd ✓", pendingText: "Zodra je toegang hebt, krijg je een link. Tik erop – klaar. Ging er geen e-mail open? Stuur deze tekst dan naar je ouders of naar het team:", mailAgain: "✉️ E-mail opnieuw openen", copyText: "📋 Tekst kopiëren", copied: "Gekopieerd ✓", newRequest: "Opnieuw aanvragen", registered: "Toegang ✓", since: "sinds", regPerks: "Binnenkort geeft je account toegang tot extra’s – zoals chatten met de band.", signOut: "Afmelden op dit apparaat", signOutConfirm: "Echt afmelden? Met je link kun je altijd weer toegang krijgen.", welcomeTitle: "Welkom, {n}!", welcomeText: "Je account is klaar. NOVA✦5 heeft er zin in! 💖", actFail: "Deze link klopt niet. Vraag een nieuwe aan.", mailHello: "Hoi! Ik wil graag toegang tot REKEN✦STER.", mailNick: "Bijnaam", mailCode: "Code", mailLang: "Taal", mailCmd: "Goedkeuringscommando",
       title: 'REKEN✦STER', sub: 'Train met NOVA✦5 en word een rekenidool!',
       topics: { frac: 'Breuken', dec: 'Kommagetallen', pct: 'Procenten', mental: 'Hoofdrekenen', prob: 'Kansrekening', mix: 'Mixconcert', sheet: 'Werkbladtraining' },
@@ -2575,6 +2712,8 @@ a.btn { text-decoration: none; display: inline-block; color: inherit; }
       card: () => { for (let i = 0; i < 10; i++) tone(1100 + Math.random() * 1800, i * 0.05, 0.16, 'sine', 0.05); },
       jingle,
       beat: () => jingle({ lead: false, finale: false, bars: 1 }),
+      ctx,
+      blip: (f) => tone(f, 0, 0.14, 'triangle', 0.09),
     };
     // Original victory jingle (own composition): drums, bass, chord stabs, lead motif, final hit. ~3.5 s.
     function jingle(opt = {}) {
@@ -2803,6 +2942,9 @@ a.btn { text-decoration: none; display: inline-block; color: inherit; }
   function renderOverlay() {
     if (!OV) return '';
     const t = L();
+    if (OV.kind === 'needTicket') {
+      return `<div class="overlay"><div class="ov-card"><div class="ov-title">🎫</div><div class="ov-sub">${t.ticketNeed}</div><button class="btn primary" data-act="ovClose">${t.next}</button></div></div>`;
+    }
     if (OV.kind === 'welcome' || OV.kind === 'actfail') {
       const ok = OV.kind === 'welcome';
       return `<div class="overlay"><div class="ov-card"><div class="ov-title">${ok ? esc(t.welcomeTitle.replace('{n}', OV.nick)) : '🔒'}</div>
@@ -2881,13 +3023,14 @@ a.btn { text-decoration: none; display: inline-block; color: inherit; }
     }
     state.exams.push({ date: today, pct });
     const examGain = c * 5 + (pct >= 75 ? 50 : 0), lvExam = addHearts(examGain);
+    const examTickets = pct >= 75 ? 2 : 0; state.tickets = (state.tickets || 0) + examTickets;
     const byTopic = E.TOPICS.map((tp) => {
       const idx = G.tasks.map((t, i) => (t.topic === tp ? i : -1)).filter((i) => i >= 0);
       return { tp, n: idx.length, c: idx.filter((i) => G.results[i] === 'perfect').length };
     }).filter((x) => x.n);
     const passed = pct >= 75;
     const unl = unlockedDances();
-    G.end = { exam: true, pct, c, n, passed, voucher, already, byTopic, stars: pct >= 90 ? 3 : passed ? 2 : 1, dancing: passed, gain: examGain, moves: ORDER.map(() => pick(unl)) };
+    G.end = { exam: true, tickets: examTickets, pct, c, n, passed, voucher, already, byTopic, stars: pct >= 90 ? 3 : passed ? 2 : 1, dancing: passed, gain: examGain, moves: ORDER.map(() => pick(unl)) };
     save(); screen = 'examResult'; render(); window.scrollTo(0, 0);
     if (passed) { confetti(voucher ? 90 : 60); playCheer(); danceFor(cheerMs()); } else sfx.bad();
     if (lvExam >= 0) levelUpShow(lvExam, 3500);
@@ -3009,7 +3152,8 @@ a.btn { text-decoration: none; display: inline-block; color: inherit; }
     st.best = Math.max(st.best, stars); st.rounds++; state.stats[G.topic] = st;
     save();
     const unl = unlockedDances();
-    G.end = { stars, perfect, n, card, dancing: stars >= 2, moves: ORDER.map(() => pick(unl)) };
+    const tk = G.topic !== 'mental' && stars >= 2 ? stars - 1 : 0; state.tickets = (state.tickets || 0) + tk; save();
+    G.end = { stars, perfect, n, card, dancing: stars >= 2, moves: ORDER.map(() => pick(unl)), tickets: tk };
     if (lvEnd >= 0) levelUpShow(lvEnd, 2500);
     screen = 'result'; render(); confetti(60);
     if (stars >= 2) { playCheer(); danceFor(cheerMs()); } else sfx.win();
@@ -3077,6 +3221,10 @@ a.btn { text-decoration: none; display: inline-block; color: inherit; }
       <div class="topics">
         ${TILES.map((k) => {
           const st = state.stats[k];
+          if (k === 'mental') return `<button class="topic mental live-tile" data-act="liveMenu" style="--c:${MEMBERS[k].color}">
+            <div class="t-ava">${avatar(MEMBERS[k])}<span class="t-dice">🎤</span></div>
+            <div class="t-txt"><div class="t-name">${t.live}</div><div class="t-sub">${t.topics.mental}</div>
+            <div class="t-ticket${state.tickets || !state.liveFreeUsed ? '' : ' none'}">${!state.liveFreeUsed ? t.freeFirst : `🎫 ${state.tickets || 0}`}</div></div></button>`;
           return `<button class="topic ${k}" data-topic="${k}" style="--c:${MEMBERS[k].color}">
             <div class="t-ava">${k === 'mix' ? `<div class="t-group">${ORDER.map((o) => avatar(MEMBERS[o])).join('')}</div>` : k === 'prob' ? `${avatar(MEMBERS[k])}<span class="t-dice">🎲</span>` : avatar(MEMBERS[k])}</div>
             <div class="t-txt"><div class="t-name">${t.topics[k]}</div>
@@ -3199,6 +3347,7 @@ a.btn { text-decoration: none; display: inline-block; color: inherit; }
       ${e.stars >= 2 ? `<div class="dance-stage${e.dancing ? '' : ' idle'}"><div class="beam b1"></div><div class="beam b2"></div>${ORDER.map((k, i) => dancer(MEMBERS[k], i, e.moves[i])).join('')}</div>` : ''}
       <div class="stars big">${starsHtml(e.stars)}</div>
       <div class="res-stats">${e.perfect}/${e.n} ${t.perfect} · +${G.gained} ♥</div>
+      ${e.tickets ? `<div class="ticket-earn">${t.ticketEarned.replace('{n}', e.tickets)}</div>` : ''}
       ${e.card ? `<div class="reveal-label">${t.newCard}</div><div class="reveal">${photocard(e.card, true)}</div>` : `<div class="reveal-label">${t.dupCard}</div>`}
       <div class="row">${e.stars >= 2 ? `<button class="btn encore" data-act="encore">🎵 Encore!</button>` : ''}<button class="btn primary" data-act="again">${t.again}</button><button class="btn" data-act="home">${t.home}</button></div>
     </div>`;
@@ -3254,6 +3403,7 @@ a.btn { text-decoration: none; display: inline-block; color: inherit; }
       ${e.passed ? `<div class="dance-stage${e.dancing ? '' : ' idle'}"><div class="beam b1"></div><div class="beam b2"></div>${ORDER.map((k, i) => dancer(MEMBERS[k], i, e.moves[i])).join('')}</div>` : ''}
       <div class="exam-pct ${e.passed ? 'ok' : 'no'}">${e.pct} %</div>
       <div class="res-stats">${e.c} / ${e.n} ${t.correctOf} · +${e.gain} ♥</div>
+      ${e.tickets ? `<div class="ticket-earn">${t.ticketEarned.replace('{n}', e.tickets)}</div>` : ''}
       ${e.passed ? '' : `<div class="hint">${t.failedSub}</div>`}
       ${e.voucher ? voucherCard(e.voucher) : e.already ? `<div class="hint">${t.voucherToday}</div>` : ''}
       <div class="topic-bars">${e.byTopic.map((x) => `<div class="tb"><span class="tb-name">${t.topics[x.tp]}</span><span class="tb-bar"><i style="width:${(x.c / x.n) * 100}%;background:${MEMBERS[x.tp].color}"></i></span><span class="tb-n">${x.c}/${x.n}</span></div>`).join('')}</div>
@@ -3303,6 +3453,244 @@ a.btn { text-decoration: none; display: inline-block; color: inherit; }
     } else showOverlay({ kind: 'actfail' });
   }
 
+  // ======================= NOVA✦5 Live: mental maths as a rhythm game =======================
+  const RATING = (acc) => (acc >= 0.95 ? 'S' : acc >= 0.85 ? 'A' : acc >= 0.7 ? 'B' : 'C');
+  const RVAL = { S: 4, A: 3, B: 2, C: 1 };
+  const liveBest = (song, lv) => (((state.live || {})[song] || {})[lv]) || null;
+  const songOpen = (i) => i === 0 || RVAL[(liveBest(E.LIVE_SONGS[i - 1].id, 0) || {}).rating] >= 2;
+  const levelOpen = (song, lv) => lv === 0 || RVAL[(liveBest(song, 0) || {}).rating] >= 3;
+  const dispNum = (x) => (state.lang === 'en' ? E.fmt(x).replace(',', '.') : E.fmt(x));
+  const dispText = (s2) => (state.lang === 'en' ? s2.replace(/(\d),(?=\d)/g, '$1.') : s2);
+  let liveSel = { song: 0, level: 0 }, LV = null, D = null, LR = null, liveRAF = 0, musicTimer = 0;
+
+  function haveTicket() { return !state.liveFreeUsed || (state.tickets || 0) > 0; }
+  function useTicket() { if (!state.liveFreeUsed) state.liveFreeUsed = true; else state.tickets--; save(); }
+
+  function renderLiveMenu() {
+    const t = L(), sel = E.LIVE_SONGS[liveSel.song];
+    const lvOpen = levelOpen(sel.id, liveSel.level), sOpen = songOpen(liveSel.song);
+    const badge = (song, lv) => { const b = liveBest(song, lv); return b ? `<span class="rk r${b.rating}">${b.rating}</span>` : '<span class="rk">–</span>'; };
+    return `<div class="screen live-menu" style="--c:${MEMBERS.mental.color}">
+      <header class="bar"><button class="btn small" data-act="home">${t.back}</button><div class="spacer"></div><div class="ticket-chip">🎫 ${state.tickets || 0}</div>${langToggle()}${soundBtn()}</header>
+      <div class="res-title">🎤 ${t.live}</div><div class="hint">${t.liveSub}${!state.liveFreeUsed ? ` · <b>${t.freeFirst}</b>` : ''}</div>
+      ${haveTicket() ? '' : `<div class="need-ticket">${t.ticketNeed}</div>`}
+      <div class="songs">${E.LIVE_SONGS.map((sg, i) => `<button class="song${i === liveSel.song ? ' on' : ''}${songOpen(i) ? '' : ' locked'}" data-song="${i}">
+        <div class="song-name">${sg.name}</div><div class="song-set">${t.setNames[sg.id]}</div>
+        <div class="song-best">${t.levelNames.map((ln, lv) => `<span>${ln} ${badge(sg.id, lv)}</span>`).join('')}</div>
+        ${songOpen(i) ? '' : `<div class="song-lock">${t.songLocked.replace('{s}', E.LIVE_SONGS[i - 1].name)}</div>`}</button>`).join('')}</div>
+      <div class="levels">${t.levelNames.map((ln, lv) => `<button class="lvl${lv === liveSel.level ? ' on' : ''}${levelOpen(sel.id, lv) ? '' : ' locked'}" data-level="${lv}">${ln}${levelOpen(sel.id, lv) ? '' : ' 🔒'}</button>`).join('')}</div>
+      ${lvOpen ? '' : `<div class="hint">${t.normalLocked}</div>`}
+      <div class="row live-go">
+        <button class="btn primary big-go" data-act="livePlay"${sOpen && lvOpen && haveTicket() ? '' : ' disabled'}>${t.playBtn} · ${!state.liveFreeUsed ? '🎁' : t.costTicket}</button>
+        <button class="btn duel-btn" data-act="duelSetup"${sOpen && lvOpen && state.liveFreeUsed && state.tickets > 0 ? '' : ' disabled'}>${t.duelBtn} · ${t.costTicket}</button>
+      </div>
+      <div class="hint small">${t.tapHint}</div>
+    </div>`;
+  }
+
+  function renderDuelSetup() {
+    const t = L(), n = state.duelNames || ['', ''];
+    return `<div class="screen duel-setup">
+      <header class="bar"><button class="btn small" data-act="liveMenu">${t.back}</button><div class="spacer"></div><div class="ticket-chip">🎫 ${state.tickets || 0}</div></header>
+      <div class="res-title">${t.duelTitle}</div><div class="hint">${E.LIVE_SONGS[liveSel.song].name} · ${t.levelNames[liveSel.level]}</div>
+      <p class="duel-info">${t.duelInfo}</p>
+      <div class="duel-names">${[0, 1].map((i) => `<input id="dn${i}" class="nick" maxlength="20" autocomplete="off" placeholder="${esc(t.playerPh[i])}" value="${esc(n[i] || '')}">`).join('<span class="vs">VS</span>')}</div>
+      <button class="btn primary big-go" data-act="duelStart">${t.duelStart}</button>
+    </div>`;
+  }
+
+  function renderHandover() {
+    const t = L(), name = D.names[D.turn];
+    return `<div class="screen handover"><div class="ov-title">${esc(t.yourTurn.replace('{n}', name))}</div>
+      <div class="hint">${D.turn === 1 ? esc(t.handTo.replace('{n}', name)) + '<br>' : ''}${E.LIVE_SONGS[D.song].name} · ${t.levelNames[D.level]}</div>
+      ${D.turn === 1 ? `<div class="duel-score">${esc(D.names[0])}: <b>${D.results[0].score}</b> (${D.results[0].rating})</div>` : ''}
+      <div class="solo-stage">${dancer(MEMBERS.mental, 0, 'cheer', true)}</div>
+      <button class="btn primary big-go" data-act="handoverGo">${t.startBtn}</button></div>`;
+  }
+
+  function renderLive() {
+    const t = L(), lv = LV;
+    return `<div class="screen live${lv.fever ? ' fever' : ''}" style="--c:${MEMBERS.mental.color}">
+      <header class="bar live-bar"><button class="icon-btn" data-act="quitLive" aria-label="quit">✕</button>
+        <div class="live-title">${lv.song.name}<span>${t.setNames[lv.song.id]} · ${t.levelNames[lv.cfg.level]}${lv.cfg.mode === 'duel' ? ' · ' + esc(D.names[D.turn]) : ''}</span></div>
+        <div class="live-score"><b id="lvScore">${lv.score}</b><span id="lvCombo"></span></div></header>
+      <div class="live-q"><div id="lvQ" class="lq">${t.ready}</div><div id="lvJudge" class="judge"></div></div>
+      <div class="track" id="lvTrack">
+        ${[0, 1, 2].map((i) => `<div class="lane" data-lane="${i}"><div class="bub" id="lvB${i}"></div></div>`).join('')}
+        <div class="hitline"></div><div class="fever-banner">${t.fever}</div>
+      </div>
+      <div class="live-band">${ORDER.map((k, i) => dancer(MEMBERS[k], i, ['bounce', 'wave', 'cheer', 'point', 'bounce'][i])).join('')}</div>
+    </div>`;
+  }
+
+  // --- music: original beat synthesized per song (kick, clap, hats, bass, stabs, fever lead) ---
+  let noiseBuf = null;
+  function startMusic(a, t0) {
+    const out = a.createGain(); out.gain.value = 0.5; out.connect(a.destination); LV.out = out;
+    if (!noiseBuf) { noiseBuf = a.createBuffer(1, a.sampleRate, a.sampleRate); const d = noiseBuf.getChannelData(0); for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1; }
+    const N = (n) => 440 * Math.pow(2, (n - 69) / 12);
+    const env = (g, t, v, dur) => { g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(v, t + 0.008); g.gain.exponentialRampToValueAtTime(0.0001, t + dur); };
+    const osc = (f, t, dur, type, v, cut) => { const o = a.createOscillator(), fl = a.createBiquadFilter(), g = a.createGain(); o.type = type; o.frequency.value = f; fl.type = 'lowpass'; fl.frequency.value = cut; env(g, t, v, dur); o.connect(fl).connect(g).connect(out); o.start(t); o.stop(t + dur + 0.05); };
+    const noise = (t, dur, v, f) => { const sN = a.createBufferSource(), fl = a.createBiquadFilter(), g = a.createGain(); sN.buffer = noiseBuf; fl.type = f > 5000 ? 'highpass' : 'bandpass'; fl.frequency.value = f; env(g, t, v, dur); sN.connect(fl).connect(g).connect(out); sN.start(t); sN.stop(t + dur + 0.02); };
+    const kick = (t) => { const o = a.createOscillator(), g = a.createGain(); o.frequency.setValueAtTime(140, t); o.frequency.exponentialRampToValueAtTime(42, t + 0.13); env(g, t, 0.7, 0.22); o.connect(g).connect(out); o.start(t); o.stop(t + 0.25); };
+    const total = (LV.n + 4) * 4, s = LV.beat;
+    let nb = 0;
+    const tick = () => {
+      if (!LV || LV.out !== out) { clearInterval(musicTimer); return; }
+      while (nb < total && t0 + nb * s < a.currentTime + 0.3) {
+        const t = t0 + nb * s, bar = Math.floor(nb / 4), b = nb % 4;
+        if (bar < 2) { if (bar === 1 || b === 0) osc(b === 0 ? 1320 : 990, t, 0.08, 'sine', 0.12, 8000); }
+        else if (bar < LV.n + 2) {
+          const ch = LV.song.chords[(bar - 2) % 4];
+          if (b === 0 || b === 2 || LV.fever) kick(t);
+          if (b === 1 || b === 3) noise(t, 0.14, 0.32, 1700);
+          noise(t, 0.04, 0.12, 9000); noise(t + s / 2, 0.04, 0.09, 9000);
+          if (b === 0) osc(N(ch[0] - 12), t, 4 * s * 0.9, 'square', 0.06, 480);
+          if (b === 1 || b === 3) ch.forEach((n) => osc(N(n + 12), t + s / 2, 0.16, 'sawtooth', 0.025, 3000));
+          if (LV.fever) [0, 1].forEach((h) => osc(N(ch[(b * 2 + h) % 3] + 24), t + (h * s) / 2, s * 0.45, 'triangle', 0.05, 6000));
+        } else if (bar === LV.n + 2 && b === 0) { kick(t); noise(t, 0.8, 0.2, 1700); LV.song.chords[0].forEach((n) => osc(N(n + 12), t, 1.2, 'sawtooth', 0.03, 3500)); }
+        nb++;
+      }
+      if (nb >= total) clearInterval(musicTimer);
+    };
+    clearInterval(musicTimer); musicTimer = setInterval(tick, 40); tick();
+  }
+
+  // --- clock: the audio clock when sound is on, otherwise wall time (tests may speed it up) ---
+  let ac0 = 0, p0 = 0, audioOn = false;
+  const liveNow = () => (audioOn ? sfx.ctx().currentTime - ac0 : (performance.now() / 1000 - p0) * (window.__liveSpeed || 1));
+
+  function startLive(cfg) {
+    const song = E.LIVE_SONGS[cfg.song], bpm = song.bpm[cfg.level], beat = 60 / bpm, bar = 4 * beat;
+    const r = E.mulberry(cfg.seed), miss = cfg.mode === 'duel' ? [] : Object.keys((state.mmMiss || {})[song.id] || {});
+    const n = cfg.level === 0 ? 24 : 28;
+    const items = Array.from({ length: n }, () => E.liveItem(song.id, cfg.level, r, miss));
+    LV = { cfg, song, bpm, beat, bar, items, n, countIn: 2 * bar, res: [], score: 0, combo: 0, maxCombo: 0, fever: false, perfect: 0, correct: 0, shown: -1, cbeat: -1, out: null };
+    screen = 'live'; render();
+    audioOn = !state.muted && !window.__liveSpeed;
+    if (audioOn) { try { const a = sfx.ctx(); ac0 = a.currentTime + 0.12; startMusic(a, ac0); } catch (e) { audioOn = false; } }
+    p0 = performance.now() / 1000 + 0.12;
+    cancelAnimationFrame(liveRAF); liveRAF = requestAnimationFrame(liveFrame);
+  }
+
+  function stopLive() { cancelAnimationFrame(liveRAF); clearInterval(musicTimer); if (LV && LV.out) { try { LV.out.disconnect(); } catch (e) { /* ignore */ } } }
+
+  function judge(i, lane, t) {
+    if (!LV || LV.res[i]) return;
+    const it = LV.items[i], lineT = LV.countIn + (i + 1) * LV.bar;
+    const kind = lane === it.lane ? (Math.abs(t - lineT) <= 0.15 ? 'perfect' : 'great') : 'miss';
+    LV.res[i] = { kind, lane };
+    const mm = ((state.mmMiss = state.mmMiss || {})[LV.song.id] = state.mmMiss[LV.song.id] || {});
+    if (kind !== 'miss') {
+      LV.correct++; if (kind === 'perfect') LV.perfect++;
+      LV.combo++; LV.maxCombo = Math.max(LV.maxCombo, LV.combo); if (LV.combo >= 8) LV.fever = true;
+      LV.score += (kind === 'perfect' ? 300 : 200) * (LV.fever ? 2 : 1);
+      if (LV.cfg.mode !== 'duel' && mm[it.key]) { mm[it.key]--; if (!mm[it.key]) delete mm[it.key]; }
+      sfx.blip(kind === 'perfect' ? 1568 : 1175);
+    } else {
+      LV.combo = 0; LV.fever = false;
+      if (LV.cfg.mode !== 'duel') mm[it.key] = (mm[it.key] || 0) + 1;
+      sfx.blip(196);
+    }
+    const el = document.getElementById('lvJudge');
+    if (el) { el.textContent = kind === 'perfect' ? 'PERFECT ✦' : kind === 'great' ? 'GREAT' : 'MISS'; el.className = 'judge ' + kind; void el.offsetWidth; el.classList.add('pop'); }
+    const sc = document.getElementById('lvScore'); if (sc) sc.textContent = LV.score;
+    const cb = document.getElementById('lvCombo'); if (cb) cb.textContent = LV.combo >= 2 ? `${L().comboWord} ×${LV.combo}` : '';
+    const scr = app.querySelector('.screen.live'); if (scr) scr.classList.toggle('fever', LV.fever);
+    if (i !== LV.shown) return; // a late tap/timeout for the previous item must not touch the question now on screen
+    for (let k = 0; k < 3; k++) { const b = document.getElementById('lvB' + k); if (b) b.classList.add(k === it.lane ? 'right' : lane === k ? 'wrong' : 'gone'); }
+    const q = document.getElementById('lvQ'); if (q) q.textContent = `${dispText(it.q.replace('?', dispNum(it.ans)))}${it.q.includes('?') ? '' : ' = ' + dispNum(it.ans)}`;
+  }
+
+  function liveTap(lane) {
+    if (!LV || screen !== 'live') return;
+    const t = liveNow(), ai = Math.floor((t - LV.countIn) / LV.bar);
+    let i = ai;
+    if (ai - 1 >= 0 && !LV.res[ai - 1] && t <= LV.countIn + ai * LV.bar + 0.18) i = ai - 1;
+    if (i < 0 || i >= LV.n || LV.res[i]) return;
+    judge(i, lane, t);
+  }
+
+  function liveFrame() {
+    if (!LV || screen !== 'live') return;
+    const t = liveNow(), L2 = L();
+    for (let i = 0; i < LV.n; i++) {
+      if (LV.res[i]) continue;
+      if (t > LV.countIn + (i + 1) * LV.bar + 0.18) judge(i, -1, t); else break;
+    }
+    const ai = Math.floor((t - LV.countIn) / LV.bar), q = document.getElementById('lvQ'), track = document.getElementById('lvTrack');
+    if (t < LV.countIn) {
+      const beatNo = Math.floor(t / LV.beat);
+      if (q && LV.cbeat !== beatNo) { LV.cbeat = beatNo; q.textContent = beatNo < 4 ? L2.ready : ['3', '2', '1', L2.go][beatNo - 4] || L2.go; }
+    } else if (ai < LV.n && ai !== LV.shown) {
+      LV.shown = ai; const it = LV.items[ai];
+      if (q) q.textContent = dispText(it.q);
+      for (let k = 0; k < 3; k++) { const b = document.getElementById('lvB' + k); if (b) { b.className = 'bub'; b.textContent = dispNum(it.opts[k]); } }
+    }
+    if (track && ai >= 0 && ai < LV.n) {
+      const p = (t - (LV.countIn + ai * LV.bar)) / LV.bar, lineY = track.clientHeight - 64;
+      for (let k = 0; k < 3; k++) { const b = document.getElementById('lvB' + k); if (b) b.style.transform = `translate(-50%, ${Math.min(1.05, p) * lineY}px)`; }
+      if (window.__liveAuto) { // test hook: plays the right lane at the line (also covers a skipped frame right after the line)
+        for (const j of [ai - 1, ai]) {
+          if (j < 0 || LV.res[j] || t < LV.countIn + (j + 0.97) * LV.bar) continue;
+          const it = LV.items[j], wrong = window.__liveAutoMiss && Math.random() < window.__liveAutoMiss;
+          judge(j, wrong ? (it.lane + 1) % 3 : it.lane, t);
+        }
+      }
+    }
+    if (t > LV.countIn + (LV.n + 1) * LV.bar && LV.res.length === LV.n && LV.res.every(Boolean)) return endLive();
+    liveRAF = requestAnimationFrame(liveFrame);
+  }
+
+  function endLive() {
+    stopLive();
+    const acc = LV.correct / LV.n, rating = RATING(acc);
+    const result = { score: LV.score, rating, acc, perfect: LV.perfect, correct: LV.correct, n: LV.n, maxCombo: LV.maxCombo };
+    const missedIt = LV.items.find((it, i) => LV.res[i].kind === 'miss');
+    if (LV.cfg.mode === 'duel') {
+      D.results[D.turn] = result;
+      if (D.turn === 0) { D.turn = 1; screen = 'handover'; LV = null; return render(); }
+      LV = null; const lvl = addHearts(5); save(); screen = 'duelResult'; render(); confetti(60); playCheer(); if (lvl >= 0) levelUpShow(lvl, 3000); return;
+    }
+    const song = LV.song.id, lv = LV.cfg.level, prev = liveBest(song, lv);
+    const isBest = !prev || result.score > prev.score;
+    const live = (state.live = state.live || {}); live[song] = live[song] || {};
+    live[song][lv] = { score: Math.max(result.score, prev ? prev.score : 0), rating: prev && RVAL[prev.rating] > RVAL[rating] ? prev.rating : rating };
+    const gain = result.correct + ({ S: 15, A: 10, B: 5, C: 0 })[rating], lvl = addHearts(gain);
+    save();
+    LR = { result, isBest, tip: missedIt ? missedIt.trick : null, gain, song: LV.song, level: lv };
+    LV = null; screen = 'liveResult'; render(); window.scrollTo(0, 0);
+    if (RVAL[rating] >= 3) { confetti(rating === 'S' ? 90 : 50); playCheer(); } else sfx.win();
+    if (lvl >= 0) levelUpShow(lvl, 3500);
+  }
+
+  function renderLiveResult() {
+    const t = L(), r = LR.result, big = RVAL[r.rating] >= 3;
+    return `<div class="screen result live-result" style="--c:${MEMBERS.mental.color}">
+      <header class="bar">${rankChip()}<div class="spacer"></div><div class="ticket-chip">🎫 ${state.tickets || 0}</div>${langToggle()}${soundBtn()}</header>
+      <div class="res-title">${LR.song.name}</div><div class="hint">${t.setNames[LR.song.id]} · ${t.levelNames[LR.level]}</div>
+      ${big ? `<div class="dance-stage"><div class="beam b1"></div><div class="beam b2"></div>${ORDER.map((k, i) => dancer(MEMBERS[k], i, pick(unlockedDances()))).join('')}</div>` : ''}
+      <div class="grade g${r.rating}">${r.rating}</div>
+      <div class="exam-pct ${big ? 'ok' : 'no'}">${r.score} <small>${t.scoreWord}</small></div>
+      ${LR.isBest ? `<div class="ticket-earn">${t.newBest}</div>` : ''}
+      <div class="res-stats">${r.correct}/${r.n} ${t.accWord} · ${r.perfect}× ${t.perfectWord} · ${t.maxComboWord} ${r.maxCombo} · +${LR.gain} ♥</div>
+      ${LR.tip ? `<div class="fb-teach live-tip"><div class="fb-sub">${t.tipTitle}</div>${rich(tr(LR.tip))}</div>` : ''}
+      <div class="row">${big ? `<button class="btn encore" data-act="encore">🎵 Encore!</button>` : ''}<button class="btn primary" data-act="livePlay"${haveTicket() ? '' : ' disabled'}>${t.againLive}</button><button class="btn" data-act="liveMenu">${t.toSongs}</button></div>
+    </div>`;
+  }
+
+  function renderDuelResult() {
+    const t = L(), [a, b] = D.results, w = a.score === b.score ? -1 : a.score > b.score ? 0 : 1;
+    const col = (i) => `<div class="duel-col${w === i ? ' win' : ''}"><div class="duel-name">${esc(D.names[i])}${w === i ? ' 👑' : ''}</div><div class="grade g${D.results[i].rating}">${D.results[i].rating}</div><div class="duel-pts">${D.results[i].score}</div><div class="hint">${D.results[i].correct}/${D.results[i].n} · ${t.maxComboWord} ${D.results[i].maxCombo}</div></div>`;
+    return `<div class="screen result duel-result">
+      <header class="bar">${rankChip()}<div class="spacer"></div><div class="ticket-chip">🎫 ${state.tickets || 0}</div></header>
+      <div class="res-title">${w < 0 ? t.draw : esc(t.wins.replace('{n}', D.names[w]))}</div>
+      <div class="dance-stage"><div class="beam b1"></div><div class="beam b2"></div>${ORDER.map((k, i) => dancer(MEMBERS[k], i, pick(unlockedDances()))).join('')}</div>
+      <div class="duel-cols">${col(0)}<div class="vs big">VS</div>${col(1)}</div>
+      <div class="row"><button class="btn primary" data-act="duelRematch"${(state.tickets || 0) > 0 ? '' : ' disabled'}>${t.rematch}</button><button class="btn" data-act="liveMenu">${t.toSongs}</button></div>
+    </div>`;
+  }
+
   function renderAlbum() {
     const t = L();
     return `<div class="screen album">
@@ -3318,7 +3706,9 @@ a.btn { text-decoration: none; display: inline-block; color: inherit; }
     document.documentElement.lang = state.lang;
     document.title = L().title;
     app.innerHTML = screen === 'game' ? renderGame() : screen === 'result' ? renderResult() : screen === 'album' ? renderAlbum()
-      : screen === 'examIntro' ? renderExamIntro() : screen === 'examResult' ? renderExamResult() : screen === 'account' ? renderAccount() : renderHome();
+      : screen === 'examIntro' ? renderExamIntro() : screen === 'examResult' ? renderExamResult() : screen === 'account' ? renderAccount()
+      : screen === 'liveMenu' ? renderLiveMenu() : screen === 'live' ? renderLive() : screen === 'liveResult' ? renderLiveResult()
+      : screen === 'duelSetup' ? renderDuelSetup() : screen === 'handover' ? renderHandover() : screen === 'duelResult' ? renderDuelResult() : renderHome();
     app.insertAdjacentHTML('beforeend', renderOverlay());
     if (state.lang === 'en') {
       const w = document.createTreeWalker(app, NodeFilter.SHOW_TEXT);
@@ -3331,12 +3721,15 @@ a.btn { text-decoration: none; display: inline-block; color: inherit; }
   // ---------- events ----------
   app.addEventListener('click', (ev) => {
     if (langOpen && !ev.target.closest('.lang')) { langOpen = false; render(); }
-    const el = ev.target.closest('[data-act],[data-blank],[data-key],[data-choice],[data-topic],[data-lang],[data-card],[data-redeem],[data-dance],[data-pick]');
+    if (ev.target.closest('[data-lane]')) return; // lanes answer on pointerdown
+    const el = ev.target.closest('[data-act],[data-blank],[data-key],[data-choice],[data-topic],[data-lang],[data-card],[data-redeem],[data-dance],[data-pick],[data-song],[data-level]');
     if (!el) return;
     const d = el.dataset;
     if (d.lang) { state.lang = d.lang; langOpen = false; save(); return render(); }
     if (d.dance) { sfx.beat(); return showOverlay({ kind: 'solo', member: MEMBERS[pick(ORDER)], move: d.dance, back: 'gallery' }); }
     if (d.topic) return startRound(d.topic);
+    if (d.song !== undefined) { liveSel.song = Number(d.song); if (!levelOpen(E.LIVE_SONGS[liveSel.song].id, liveSel.level)) liveSel.level = 0; sfx.tap(); return render(); }
+    if (d.level !== undefined) { if (levelOpen(E.LIVE_SONGS[liveSel.song].id, Number(d.level))) { liveSel.level = Number(d.level); sfx.tap(); render(); } return; }
     if (d.redeem) {
       if (window.confirm(L().redeemConfirm)) { const v = state.vouchers.find((x) => x.code === d.redeem); if (v) { v.redeemed = true; save(); render(); } }
       return;
@@ -3358,6 +3751,25 @@ a.btn { text-decoration: none; display: inline-block; color: inherit; }
       case 'album': screen = 'album'; return render();
       case 'unzoom': zoomCard = null; return render();
       case 'langmenu': langOpen = !langOpen; return render();
+      case 'liveMenu': stopLive(); LV = null; screen = 'liveMenu'; window.scrollTo(0, 0); return render();
+      case 'livePlay': {
+        if (!songOpen(liveSel.song) || !levelOpen(E.LIVE_SONGS[liveSel.song].id, liveSel.level)) return;
+        if (!haveTicket()) return showOverlay({ kind: 'needTicket' });
+        useTicket(); return startLive({ mode: 'solo', song: liveSel.song, level: liveSel.level, seed: (Math.random() * 2 ** 31) | 0 });
+      }
+      case 'duelSetup': if (!(state.liveFreeUsed && state.tickets > 0)) return showOverlay({ kind: 'needTicket' }); screen = 'duelSetup'; return render();
+      case 'duelStart': case 'duelRematch': {
+        if (!(state.tickets > 0)) return showOverlay({ kind: 'needTicket' });
+        if (d.act === 'duelStart') {
+          const nm = [0, 1].map((i) => E.cleanNick((document.getElementById('dn' + i) || {}).value) || L().playerPh[i]);
+          state.duelNames = nm.map((x, i) => (x === L().playerPh[i] ? '' : x));
+          D = { names: nm, song: liveSel.song, level: liveSel.level };
+        }
+        state.tickets--; save();
+        D.seed = (Math.random() * 2 ** 31) | 0; D.results = []; D.turn = 0; screen = 'handover'; return render();
+      }
+      case 'handoverGo': return startLive({ mode: 'duel', song: D.song, level: D.level, seed: D.seed });
+      case 'quitLive': if (window.confirm(L().quitLive)) { stopLive(); LV = null; screen = 'liveMenu'; render(); } return;
       case 'account': copiedFlag = false; screen = 'account'; return render();
       case 'requestAccess': {
         const inp = document.getElementById('nick'), nick = E.cleanNick(inp && inp.value);
@@ -3431,6 +3843,8 @@ a.btn { text-decoration: none; display: inline-block; color: inherit; }
     }
   };
   app.addEventListener('pointerdown', (e) => {
+    const ln = e.target.closest && e.target.closest('[data-lane]');
+    if (ln) { e.preventDefault(); liveTap(Number(ln.dataset.lane)); return; }
     const elc = e.target.closest && e.target.closest('.shape.live [data-cell]');
     if (!elc || !G || G.phase !== 'input' || !G.shade) return;
     e.preventDefault();
@@ -3445,6 +3859,7 @@ a.btn { text-decoration: none; display: inline-block; color: inherit; }
   document.addEventListener('keydown', (e) => {
     if (OV && (e.key === 'Enter' || e.key === 'Escape')) { e.preventDefault(); closeOverlay(); return; }
     if (OV) return;
+    if (screen === 'live') { const k = { 1: 0, 2: 1, 3: 2, ArrowLeft: 0, ArrowDown: 1, ArrowRight: 2 }[e.key]; if (k !== undefined) { e.preventDefault(); liveTap(k); } return; }
     if (screen !== 'game' || !G || e.metaKey || e.ctrlKey || e.altKey) return;
     const st = G.phase === 'taskdone' ? null : step();
     if (G.phase === 'input') {
@@ -3475,6 +3890,7 @@ a.btn { text-decoration: none; display: inline-block; color: inherit; }
     jump: (i) => { G.i = i; startTask(); render(); },
     finish: () => { G.results = G.tasks.map((_, i) => (i % 3 ? 'perfect' : 'ok')); endRound(); },
     album: () => { screen = 'album'; render(); },
+    live: () => LV, liveResult: () => LR, duel: () => D, liveSel,
     solveCurrent: (right = true) => {
       const st = step();
       if (st.kind === 'choice') return check(right ? st.answer : st.choices.find((c) => c.v !== st.answer).v);
