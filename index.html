@@ -471,6 +471,21 @@ table.paper-col tr.carry-row td { height: 1em; vertical-align: bottom; }
 .btn.training { display: flex; flex-direction: column; align-items: center; gap: 2px; margin: 0 auto 16px; border-color: #5ff0ff88; }
 .btn.training span { font-size: .78rem; font-weight: 700; opacity: .8; }
 
+/* ---------- fan account ---------- */
+.home-row { margin-top: 14px; }
+.home-row .album-btn { margin: 0; }
+.acct-btn { border-color: #ffe06688; }
+.account .rules { margin: 12px 0; }
+.nick-label { display: block; font-weight: 900; margin: 10px 0 6px; }
+.nick { width: 100%; font: inherit; font-size: 1.2rem; font-weight: 800; padding: 12px 14px; border-radius: 14px; border: 2px solid var(--line); background: #ffffff14; color: #fff; }
+.nick:focus { outline: none; border-color: var(--pink); box-shadow: 0 0 0 3px #ff5fc844; }
+.acct-card { background: var(--glass); border: 1px solid var(--line); border-radius: 20px; padding: 16px; margin-top: 12px; text-align: center; line-height: 1.5; }
+.acct-nick { font-size: 1.4rem; font-weight: 1000; margin: 4px 0; }
+.acct-ok { font-weight: 900; color: var(--mint); }
+.acct-card .code { font-family: ui-monospace, monospace; letter-spacing: .15em; color: var(--yel); }
+.req-text { text-align: left; white-space: pre-wrap; background: #00000040; border-radius: 12px; padding: 10px; font-size: .82rem; user-select: text; -webkit-user-select: text; }
+a.btn { text-decoration: none; display: inline-block; color: inherit; }
+
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; }
 }
@@ -2163,6 +2178,35 @@ table.paper-col tr.carry-row td { height: 1em; vertical-align: bottom; }
     return tasks;
   }
 
+  // ---------- activation (registration): a link signed by the parent, verified with the public key ----------
+  const b64uToBytes = (str) => {
+    let t = String(str).replace(/-/g, '+').replace(/_/g, '/');
+    while (t.length % 4) t += '=';
+    const bin = atob(t); return Uint8Array.from(bin, (c) => c.charCodeAt(0));
+  };
+  function parseActivation(token) {
+    const m = /^([A-Za-z0-9_-]+)\.([A-Za-z0-9_-]+)$/.exec(String(token || ''));
+    if (!m) return null;
+    try {
+      const p = JSON.parse(new TextDecoder().decode(b64uToBytes(m[1])));
+      return p && p.v === 1 && typeof p.n === 'string' && p.n.trim() ? { payload: p, data: m[1], sig: m[2] } : null;
+    } catch (e) { return null; }
+  }
+  /** Resolves to the payload {v, n, c, d} when the token is signed by the matching private key, else null. */
+  async function verifyActivation(token, jwk) {
+    const t = parseActivation(token);
+    const subtle = globalThis.crypto && globalThis.crypto.subtle;
+    if (!t || !subtle || !jwk) return null;
+    try {
+      const key = await subtle.importKey('jwk', { kty: jwk.kty, crv: jwk.crv, x: jwk.x, y: jwk.y }, { name: 'ECDSA', namedCurve: 'P-256' }, false, ['verify']);
+      const ok = await subtle.verify({ name: 'ECDSA', hash: 'SHA-256' }, key, b64uToBytes(t.sig), new TextEncoder().encode(t.data));
+      return ok ? t.payload : null;
+    } catch (e) { return null; }
+  }
+  /** Nickname: letters, digits, space, - _ . ; 2–20 characters. */
+  const cleanNick = (s) => { const n = String(s || '').replace(/[^\p{L}\p{N} ._-]/gu, '').replace(/\s+/g, ' ').trim().slice(0, 20); return n.length >= 2 ? n : ''; };
+  const requestCode = () => { const A = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789', r = new Uint8Array(6); globalThis.crypto.getRandomValues(r); return Array.from(r, (x) => A[x % A.length]).join(''); };
+
   /** Ids the player must fill: blanks (not the free carry boxes) and the digits of a column result. */
   function blankIds(tpl) {
     const ids = [];
@@ -2178,6 +2222,7 @@ table.paper-col tr.carry-row td { height: 1em; vertical-align: bottom; }
 
   const Engine = {
     setRng, gcd, lcm, eq, fmt, parseNum, checkStep, makeRound, makeExam, GEN, TOPICS, teach, blankIds, SHEET_EXAM,
+    verifyActivation, parseActivation, cleanNick, requestCode,
     vis: { pie, bar, grid100, numberLine },
   };
   if (typeof module !== 'undefined' && module.exports) module.exports = Engine;
@@ -2192,6 +2237,7 @@ table.paper-col tr.carry-row td { height: 1em; vertical-align: bottom; }
   const E = window.Engine;
   const app = document.getElementById('app');
   const STORE = 'mattestar-v1';
+  const ACT_KEY = {"kty":"EC","crv":"P-256","x":"wpO8R7z6c671FIJE_rY9UtavDfa37TZp3_fdmlm-olA","y":"M8CmWm0V3cVoDa1_DBM0uE868RMdE6YOGvfrxYHF-GQ"}; // public key for activation links (private key lives only in the parent's pass store)
 
   // ---------- persistence ----------
   const defaults = () => ({
@@ -2207,6 +2253,7 @@ table.paper-col tr.carry-row td { height: 1em; vertical-align: bottom; }
     de: {
       title: 'MATHE✦STAR', sub: 'Trainiere mit NOVA✦5 und werde zum Mathe-Idol!',
       topics: { frac: 'Brüche', dec: 'Dezimalzahlen', pct: 'Prozent', mental: 'Kopfrechnen', prob: 'Wahrscheinlichkeit', mix: 'Mix-Konzert', sheet: 'Zettel-Training' },
+      account: "Anmelden", accountTitle: "Dein Fan-Konto", pendingShort: "Anfrage läuft …", regSteps: ["Gib dir einen **Spitznamen** – nicht deinen vollen Namen.", "Tippe auf **„Freischaltung anfragen“** – dann geht eine Nachricht an das MATHE✦STAR-Team.", "Du bekommst einen **Freischalt-Link**. Tippe darauf – fertig! Kein Passwort, keine E-Mail-Adresse nötig."], nickLabel: "Spitzname", nickPh: "z. B. Sternchen12", requestBtn: "Freischaltung anfragen ✉️", nickBad: "Bitte gib einen Spitznamen mit 2–20 Zeichen ein.", pendingTitle: "Anfrage gestellt ✓", pendingText: "Sobald du freigeschaltet bist, bekommst du einen Link. Tippe darauf – fertig. Ist keine E-Mail aufgegangen? Dann schick diesen Text an deine Eltern oder ans Team:", mailAgain: "✉️ E-Mail nochmal öffnen", copyText: "📋 Text kopieren", copied: "Kopiert ✓", newRequest: "Neu anfragen", registered: "Freigeschaltet ✓", since: "seit", regPerks: "Bald schaltet dein Konto Extras frei – zum Beispiel den Chat mit der Band.", signOut: "Auf diesem Gerät abmelden", signOutConfirm: "Wirklich abmelden? Mit deinem Freischalt-Link kannst du dich jederzeit wieder freischalten.", welcomeTitle: "Willkommen, {n}!", welcomeText: "Dein Konto ist freigeschaltet. NOVA✦5 freut sich auf dich! 💖", actFail: "Dieser Freischalt-Link stimmt nicht. Frag bitte nach einem neuen.", mailHello: "Hallo! Ich möchte MATHE✦STAR freischalten lassen.", mailNick: "Spitzname", mailCode: "Code", mailLang: "Sprache", mailCmd: "Freigabe-Befehl",
       howBtn: '💡 Wie geht das?', method: '💡 So funktioniert es', methodTip: '💡 Tipp – so geht die Methode:', withYourNumbers: '✎ Mit deinen Zahlen:', gotIt: 'Verstanden ✓',
       shadeCount: '{c} von {n} Teilen gefärbt', eraser: '🧽 Alles weiß', picked: 'eingekreist', carryHint: 'kleines Kästchen oben = Übertrag (freiwillig)',
       training: '🎯 Training mit Erklärungen', trainingSub: 'gleiche Aufgaben wie in der Prüfung – mit „Wie geht das?“ und drei Versuchen',
@@ -2236,6 +2283,7 @@ table.paper-col tr.carry-row td { height: 1em; vertical-align: bottom; }
     sv: {
       title: 'MATTE✦STAR', sub: 'Träna med NOVA✦5 och bli en matteidol!',
       topics: { frac: 'Bråk', dec: 'Decimaltal', pct: 'Procent', mental: 'Huvudräkning', prob: 'Sannolikhet', mix: 'Mixkonsert', sheet: 'Arbetsbladsträning' },
+      account: "Logga in", accountTitle: "Ditt fankonto", pendingShort: "Förfrågan pågår …", regSteps: ["Välj ett **smeknamn** – inte ditt fullständiga namn.", "Tryck på **”Be om upplåsning”** – då skickas ett meddelande till MATTE✦STAR-teamet.", "Du får en **upplåsningslänk**. Tryck på den – klart! Inget lösenord och ingen e-postadress behövs."], nickLabel: "Smeknamn", nickPh: "t.ex. Stjärna12", requestBtn: "Be om upplåsning ✉️", nickBad: "Skriv ett smeknamn med 2–20 tecken.", pendingTitle: "Förfrågan skickad ✓", pendingText: "När du är upplåst får du en länk. Tryck på den – klart. Öppnades inget e-postmeddelande? Skicka då den här texten till dina föräldrar eller till teamet:", mailAgain: "✉️ Öppna e-posten igen", copyText: "📋 Kopiera text", copied: "Kopierat ✓", newRequest: "Fråga igen", registered: "Upplåst ✓", since: "sedan", regPerks: "Snart låser ditt konto upp extra saker – till exempel chatten med bandet.", signOut: "Logga ut på den här enheten", signOutConfirm: "Vill du logga ut? Med din upplåsningslänk kan du låsa upp igen när du vill.", welcomeTitle: "Välkommen, {n}!", welcomeText: "Ditt konto är upplåst. NOVA✦5 ser fram emot dig! 💖", actFail: "Den här upplåsningslänken stämmer inte. Be om en ny.", mailHello: "Hej! Jag vill låsa upp MATTE✦STAR.", mailNick: "Smeknamn", mailCode: "Kod", mailLang: "Språk", mailCmd: "Godkännandekommando",
       howBtn: '💡 Hur gör man?', method: '💡 Så fungerar det', methodTip: '💡 Tips – så går metoden till:', withYourNumbers: '✎ Med dina tal:', gotIt: 'Uppfattat ✓',
       shadeCount: '{c} av {n} delar färglagda', eraser: '🧽 Sudda allt', picked: 'inringade', carryHint: 'liten ruta uppe = minnessiffra (frivillig)',
       training: '🎯 Träning med förklaringar', trainingSub: 'samma slags uppgifter som på provet – med ”Hur gör man?” och tre försök',
@@ -2263,6 +2311,7 @@ table.paper-col tr.carry-row td { height: 1em; vertical-align: bottom; }
       oops: ['Hoppsan! 😅', 'Nästan!', 'Inte riktigt än…'],
     },
     en: {
+      account: "Sign up", accountTitle: "Your fan account", pendingShort: "Request pending …", regSteps: ["Pick a **nickname** – not your full name.", "Tap **“Request access”** – a message goes to the MATH✦STAR team.", "You get a **personal unlock link**. Tap it – done! No password, no e-mail address needed."], nickLabel: "Nickname", nickPh: "e.g. Star12", requestBtn: "Request access ✉️", nickBad: "Please enter a nickname with 2–20 characters.", pendingTitle: "Request sent ✓", pendingText: "As soon as you are unlocked you get a link. Tap it – done. No e-mail opened? Then send this text to your parents or to the team:", mailAgain: "✉️ Open the e-mail again", copyText: "📋 Copy text", copied: "Copied ✓", newRequest: "Request again", registered: "Unlocked ✓", since: "since", regPerks: "Soon your account will unlock extras – like chatting with the band.", signOut: "Sign out on this device", signOutConfirm: "Really sign out? You can unlock again any time with your link.", welcomeTitle: "Welcome, {n}!", welcomeText: "Your account is unlocked. NOVA✦5 can’t wait! 💖", actFail: "This unlock link is not valid. Please ask for a new one.", mailHello: "Hi! I would like to unlock MATH✦STAR.", mailNick: "Nickname", mailCode: "Code", mailLang: "Language", mailCmd: "Approval command",
       title: 'MATH✦STAR', sub: 'Train with NOVA✦5 and become a math idol!',
       topics: { frac: 'Fractions', dec: 'Decimals', pct: 'Percent', mental: 'Mental math', prob: 'Probability', mix: 'Mix concert', sheet: 'Worksheet training' },
       howBtn: '💡 How does this work?', method: '💡 Here’s how it works', methodTip: '💡 Tip – here’s the method:', withYourNumbers: '✎ With your numbers:', gotIt: 'Got it ✓',
@@ -2292,6 +2341,7 @@ table.paper-col tr.carry-row td { height: 1em; vertical-align: bottom; }
       oops: ['Oops! 😅', 'Almost!', 'Not quite yet…'],
     },
     nl: {
+      account: "Aanmelden", accountTitle: "Jouw fanaccount", pendingShort: "Aanvraag loopt …", regSteps: ["Kies een **bijnaam** – niet je volledige naam.", "Tik op **„Toegang aanvragen”** – dan gaat er een bericht naar het REKEN✦STER-team.", "Je krijgt een **persoonlijke link**. Tik erop – klaar! Geen wachtwoord en geen e-mailadres nodig."], nickLabel: "Bijnaam", nickPh: "bijv. Ster12", requestBtn: "Toegang aanvragen ✉️", nickBad: "Vul een bijnaam in van 2–20 tekens.", pendingTitle: "Aanvraag verstuurd ✓", pendingText: "Zodra je toegang hebt, krijg je een link. Tik erop – klaar. Ging er geen e-mail open? Stuur deze tekst dan naar je ouders of naar het team:", mailAgain: "✉️ E-mail opnieuw openen", copyText: "📋 Tekst kopiëren", copied: "Gekopieerd ✓", newRequest: "Opnieuw aanvragen", registered: "Toegang ✓", since: "sinds", regPerks: "Binnenkort geeft je account toegang tot extra’s – zoals chatten met de band.", signOut: "Afmelden op dit apparaat", signOutConfirm: "Echt afmelden? Met je link kun je altijd weer toegang krijgen.", welcomeTitle: "Welkom, {n}!", welcomeText: "Je account is klaar. NOVA✦5 heeft er zin in! 💖", actFail: "Deze link klopt niet. Vraag een nieuwe aan.", mailHello: "Hoi! Ik wil graag toegang tot REKEN✦STER.", mailNick: "Bijnaam", mailCode: "Code", mailLang: "Taal", mailCmd: "Goedkeuringscommando",
       title: 'REKEN✦STER', sub: 'Train met NOVA✦5 en word een rekenidool!',
       topics: { frac: 'Breuken', dec: 'Kommagetallen', pct: 'Procenten', mental: 'Hoofdrekenen', prob: 'Kansrekening', mix: 'Mixconcert', sheet: 'Werkbladtraining' },
       howBtn: '💡 Hoe doe je dat?', method: '💡 Zo werkt het', methodTip: '💡 Tip – zo werkt de methode:', withYourNumbers: '✎ Met jouw getallen:', gotIt: 'Begrepen ✓',
@@ -2753,6 +2803,13 @@ table.paper-col tr.carry-row td { height: 1em; vertical-align: bottom; }
   function renderOverlay() {
     if (!OV) return '';
     const t = L();
+    if (OV.kind === 'welcome' || OV.kind === 'actfail') {
+      const ok = OV.kind === 'welcome';
+      return `<div class="overlay"><div class="ov-card"><div class="ov-title">${ok ? esc(t.welcomeTitle.replace('{n}', OV.nick)) : '🔒'}</div>
+        <div class="ov-sub">${ok ? t.welcomeText : t.actFail}</div>
+        ${ok ? `<div class="solo-stage"><div class="beam b1"></div><div class="beam b2"></div>${dancer(MEMBERS[pick(ORDER)], 0, pick(unlockedDances()), true)}</div>` : ''}
+        <button class="btn primary" data-act="ovClose">${t.next}</button></div></div>`;
+    }
     if (OV.kind === 'teach') {
       const tc = E.teach(OV.gen);
       return `<div class="overlay"><div class="ov-card wide teach-card"><div class="ov-title small">${t.method}</div>
@@ -3033,7 +3090,8 @@ table.paper-col tr.carry-row td { height: 1em; vertical-align: bottom; }
         <div class="et-sub">${t.examSub}</div>
         ${state.exams.length ? `<div class="et-best">${t.best}: <b>${Math.max(...state.exams.map((x) => x.pct))} %</b>${state.vouchers.some((v) => !v.redeemed) ? ` · 🍬 ${state.vouchers.filter((v) => !v.redeemed).length} ${t.open}` : ''}</div>` : ''}
       </button>
-      <button class="btn album-btn" data-act="album">📸 ${t.album} <b>${state.cards.length}/${ALL_CARDS.length}</b></button>
+      <div class="row home-row"><button class="btn album-btn" data-act="album">📸 ${t.album} <b>${state.cards.length}/${ALL_CARDS.length}</b></button>
+      <button class="btn acct-btn" data-act="account">👤 ${state.account ? `${esc(state.account.nick)} ✓` : state.pending ? t.pendingShort : t.account}</button></div>
       <div class="cheer">
         <div class="cheer-head">🎵 ${t.cheer}: <b>${state.cheerSpotify ? '🟢 ' + esc(sp.title || t.spotify) : cheer.url ? esc(cheer.name) : t.cheerStd}</b> <span>(${t.cheerHint})</span></div>
         <div class="cheer-row">
@@ -3204,6 +3262,47 @@ table.paper-col tr.carry-row td { height: 1em; vertical-align: bottom; }
     </div>`;
   }
 
+  function mailRequest() {
+    const t = L(), pd = state.pending, subj = `${t.title} – ${pd.nick}`;
+    const body = [t.mailHello, '', `${t.mailNick}: ${pd.nick}`, `${t.mailCode}: ${pd.code}`, `${t.mailLang}: ${state.lang}`, '', `${t.mailCmd}: ./approve.sh '${pd.nick}' ${pd.code}`].join('\n');
+    return { subj, body, href: `mailto:info@cdds.se?subject=${encodeURIComponent(subj)}&body=${encodeURIComponent(body)}` };
+  }
+  let copiedFlag = false;
+  function renderAccount() {
+    const t = L(), a = state.account, pd = state.pending;
+    let body;
+    if (a) {
+      body = `<div class="acct-card"><div class="acct-nick">👤 ${esc(a.nick)}</div><div class="acct-ok">${t.registered} · ${t.since} ${fmtDate(a.d)}</div>
+        <p>${t.regPerks}</p><button class="btn small" data-act="signOut">${t.signOut}</button></div>`;
+    } else if (pd) {
+      const m = mailRequest();
+      body = `<div class="acct-card"><div class="acct-ok">${t.pendingTitle}</div><div class="acct-nick">👤 ${esc(pd.nick)} · <span class="code">${esc(pd.code)}</span></div>
+        <p>${t.pendingText}</p><pre class="req-text">${esc(m.subj)}\n\n${esc(m.body)}</pre>
+        <div class="row"><a class="btn small" href="${m.href}">${t.mailAgain}</a><button class="btn small" data-act="copyReq">${copiedFlag ? t.copied : t.copyText}</button><button class="btn small" data-act="newReq">${t.newRequest}</button></div></div>`;
+    } else {
+      body = `<ol class="rules">${t.regSteps.map((r) => `<li>${rich(r)}</li>`).join('')}</ol>
+        <label class="nick-label" for="nick">${t.nickLabel}</label>
+        <input id="nick" class="nick" maxlength="20" autocomplete="off" placeholder="${esc(t.nickPh)}">
+        ${G && G.nickErr ? `<div class="hint-line">${t.nickBad}</div>` : ''}
+        <button class="btn primary big-go" data-act="requestAccess">${t.requestBtn}</button>`;
+    }
+    return `<div class="screen account">
+      <header class="bar"><button class="btn small" data-act="home">${t.back}</button><div class="spacer"></div>${langToggle()}${soundBtn()}</header>
+      <div class="res-title">${t.accountTitle}</div>${body}</div>`;
+  }
+
+  async function handleActivation() {
+    const h = location.hash;
+    if (!/^#act-/.test(h)) return;
+    const payload = await E.verifyActivation(h.slice(5), ACT_KEY);
+    history.replaceState(null, '', location.pathname + location.search);
+    if (payload) {
+      state.account = { nick: payload.n, code: payload.c, d: payload.d, token: h.slice(5) };
+      state.pending = null; save();
+      screen = 'home'; showOverlay({ kind: 'welcome', nick: payload.n }); confetti(70); playCheer();
+    } else showOverlay({ kind: 'actfail' });
+  }
+
   function renderAlbum() {
     const t = L();
     return `<div class="screen album">
@@ -3219,7 +3318,7 @@ table.paper-col tr.carry-row td { height: 1em; vertical-align: bottom; }
     document.documentElement.lang = state.lang;
     document.title = L().title;
     app.innerHTML = screen === 'game' ? renderGame() : screen === 'result' ? renderResult() : screen === 'album' ? renderAlbum()
-      : screen === 'examIntro' ? renderExamIntro() : screen === 'examResult' ? renderExamResult() : renderHome();
+      : screen === 'examIntro' ? renderExamIntro() : screen === 'examResult' ? renderExamResult() : screen === 'account' ? renderAccount() : renderHome();
     app.insertAdjacentHTML('beforeend', renderOverlay());
     if (state.lang === 'en') {
       const w = document.createTreeWalker(app, NodeFilter.SHOW_TEXT);
@@ -3259,6 +3358,21 @@ table.paper-col tr.carry-row td { height: 1em; vertical-align: bottom; }
       case 'album': screen = 'album'; return render();
       case 'unzoom': zoomCard = null; return render();
       case 'langmenu': langOpen = !langOpen; return render();
+      case 'account': copiedFlag = false; screen = 'account'; return render();
+      case 'requestAccess': {
+        const inp = document.getElementById('nick'), nick = E.cleanNick(inp && inp.value);
+        if (!nick) { G = G || {}; G.nickErr = true; return render(); }
+        if (G) G.nickErr = false;
+        state.pending = { nick, code: E.requestCode(), at: Date.now() }; save(); render();
+        location.href = mailRequest().href; return;
+      }
+      case 'copyReq': {
+        const m = mailRequest();
+        navigator.clipboard && navigator.clipboard.writeText(`${m.subj}\n\n${m.body}`).then(() => { copiedFlag = true; render(); }).catch(() => {});
+        return;
+      }
+      case 'newReq': state.pending = null; save(); return render();
+      case 'signOut': if (window.confirm(L().signOutConfirm)) { state.account = null; save(); render(); } return;
       case 'gallery': return showOverlay({ kind: 'gallery' });
       case 'teach': if (G) G.usedHelp = true; return showOverlay({ kind: 'teach', gen: task().gen });
       case 'shadeClear': if (G && G.shade) { G.shade = G.shade.map(() => false); render(); } return;
@@ -3349,10 +3463,13 @@ table.paper-col tr.carry-row td { height: 1em; vertical-align: bottom; }
 
   // test hook for screenshots: #demo=<topic> starts a round directly
   if (state.rank == null) state.rank = rankOf(state.hearts);
+  window.addEventListener('hashchange', handleActivation);
+  window.addEventListener('storage', (e) => { if (e.key === STORE && e.newValue) { try { Object.assign(state, JSON.parse(e.newValue)); render(); } catch (err) { /* ignore */ } } });
   loadCheer();
   if (state.cheerSpotify) { spSetup(); spTitle(state.cheerSpotify); }
   const m = location.hash.match(/^#demo=(\w+)/);
   if (m && (ORDER.includes(m[1]))) startRound(m[1]); else render();
+  handleActivation();
   window.__mattestar = {
     state: () => state, game: () => G, startRound, render, check, typeKey,
     jump: (i) => { G.i = i; startTask(); render(); },
